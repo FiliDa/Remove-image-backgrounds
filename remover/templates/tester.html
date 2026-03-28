@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Remover Admin Tester</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Remover Admin — Тестер API</h1>
+    <nav>
+      <a href="/admin/example">Пример запроса</a>
+      <a href="/admin">Admin</a>
+      <a href="/docs">Docs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <form method="post" enctype="multipart/form-data">
+        <label>Изображение
+          <input type="file" name="image" required />
+        </label>
+        <label>Prompt
+          <input type="text" name="prompt" value="{{ default_prompt }}" />
+        </label>
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+
+    {% if result %}
+    <section class="card success">
+      <h3>Результат</h3>
+      <p><a href="{{ result }}" target="_blank">Ссылка на обработанное изображение</a></p>
+    </section>
+    {% endif %}
+
+    {% if error %}
+    <section class="card error">
+      <h3>Ошибка</h3>
+      <pre>{{ error }}</pre>
+    </section>
+    {% endif %}
+
+    {% if example %}
+    <section class="card example">
+      <h3>Пример запроса</h3>
+      <pre>{{ example }}</pre>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

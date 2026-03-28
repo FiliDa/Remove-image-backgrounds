@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Envs
+.env
+.venv/
+venv/
+env/
+
+# Databases
+*.db
+*.db-journal
+remover.db
+remover/data/*.db
+
+# Static results
+remover/static/results/
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
